@@ -30,9 +30,9 @@ export default {
 
       // 🔤 TYPOGRAPHY
       fontFamily: {
-        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
-        serif: ["Playfair Display", "Georgia", "Cambria", "serif"],
-        chivo: ["Chivo", "sans-serif"],
+        sans: ["ITED Texto", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        serif: ["Barlow Condensed", "Arial Narrow", "sans-serif"],
+        chivo: ["Space Mono", "monospace"],
       },
 
       letterSpacing: {

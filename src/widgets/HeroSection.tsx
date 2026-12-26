@@ -1,22 +1,25 @@
 import type { HeroData } from '@/shared/hooks';
 import { Link } from 'react-router-dom';
-import { ArrowDown, MapPin } from 'lucide-react';
-
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 export function HeroSection({ heroData }: { heroData?: HeroData | null }) {
   return (
-    <section className="welcome">
+    <section className="welcome" aria-labelledby="church-name">
       <div className="wrap">
-        <div className="invitation">
-          <p className="rubric">Igreja Internacional</p>
-          <h1>Tenda do<br /> Encontro <em>com Deus</em></h1>
-          <p className="intro">{heroData?.subtitle || 'Em Matacuane, na Beira, reunimo-nos para orar, estudar a Bíblia e cuidar uns dos outros.'}</p>
-          <div className="actions">
-            <Link to="/#horarios">Ver horários <ArrowDown size={17} /></Link>
-            <a href="https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69" target="_blank" rel="noopener noreferrer"><MapPin size={17} /> Como chegar</a>
+        <div className="imprint">
+          <span>Igreja Internacional</span>
+          <span>Beira, Moçambique</span>
+        </div>
+        <div className="opening">
+          <h1 id="church-name">Tenda do <span>Encontro</span> <span>com Deus</span></h1>
+          <div className="visit">
+            <p>{heroData?.subtitle || 'Reunimo-nos no bairro de Matacuane, na Beira. Venha participar num dos nossos cultos.'}</p>
+            <div className="actions">
+              <Link to="/#horarios">Horários <ArrowDown /></Link>
+              <a href="https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69" target="_blank" rel="noopener noreferrer">Como chegar <ArrowUpRight /></a>
+            </div>
           </div>
         </div>
-        <img className="woodcut" src="/encontro.webp" width="1536" height="1024" alt="" fetchPriority="high" />
       </div>
     </section>
   );
