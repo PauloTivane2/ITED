@@ -1,11 +1,5 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { HomePage } from '../../pages/home/Home.page';
-import { GalleryPage } from '../../pages/gallery/Gallery.page';
-import { CalendarPage } from '../../pages/calendar/Calendar.page';
-import { MinistriesPage } from '../../pages/ministries/Ministries.page';
-import { TermosPage } from '../../pages/termo/Termos.page';
-import { PrivacityPage } from '../../pages/privacity/Privacity.page';
-import { ParishesPage } from '../../pages/parishes/Parishes.page';
 import { ErrorPage } from '../../pages/error/Error.page';
 
 const router = createBrowserRouter([
@@ -16,32 +10,50 @@ const router = createBrowserRouter([
   },
   { 
     path: '/galeria', 
-    element: <GalleryPage />,
+    lazy: async () => ({
+      Component: (await import('../../pages/gallery/Gallery.page')).GalleryPage,
+    }),
+    hydrateFallbackElement: <p role="status" className="p-8">A carregar…</p>,
     errorElement: <ErrorPage /> 
   },
   { 
     path: '/paroquias', 
-    element: <ParishesPage />,
+    lazy: async () => ({
+      Component: (await import('../../pages/parishes/Parishes.page')).ParishesPage,
+    }),
+    hydrateFallbackElement: <p role="status" className="p-8">A carregar…</p>,
     errorElement: <ErrorPage /> 
   },
   { 
     path: '/calendario', 
-    element: <CalendarPage />,
+    lazy: async () => ({
+      Component: (await import('../../pages/calendar/Calendar.page')).CalendarPage,
+    }),
+    hydrateFallbackElement: <p role="status" className="p-8">A carregar…</p>,
     errorElement: <ErrorPage /> 
   },
   { 
     path: '/ministerios', 
-    element: <MinistriesPage />,
+    lazy: async () => ({
+      Component: (await import('../../pages/ministries/Ministries.page')).MinistriesPage,
+    }),
+    hydrateFallbackElement: <p role="status" className="p-8">A carregar…</p>,
     errorElement: <ErrorPage /> 
   },
   { 
     path: '/termos', 
-    element: <TermosPage />,
+    lazy: async () => ({
+      Component: (await import('../../pages/termo/Termos.page')).TermosPage,
+    }),
+    hydrateFallbackElement: <p role="status" className="p-8">A carregar…</p>,
     errorElement: <ErrorPage /> 
   },
   { 
     path: '/privacidade', 
-    element: <PrivacityPage />,
+    lazy: async () => ({
+      Component: (await import('../../pages/privacity/Privacity.page')).PrivacityPage,
+    }),
+    hydrateFallbackElement: <p role="status" className="p-8">A carregar…</p>,
     errorElement: <ErrorPage /> 
   },
 ]);

@@ -27,8 +27,8 @@
 .mast nav a, .mast button { padding-block: 12px; font-size: 14px; font-weight: 500; }
 .mast nav a:last-child { border: 1px solid #e5c36899; padding-inline: 20px; }
 .mast nav a:hover, .mast [aria-current] { color: var(--gold); text-decoration: underline; text-underline-offset: 7px; }
-.mast button, .skip:not(:focus) { display: none; }
-.mast .skip:not(:focus) { display: block; position: absolute; left: -200vw; }
+.mast button { display: none; }
+.mast .skip:not(:focus) { position: absolute; left: -200vw; }
 .welcome { background: var(--ink); }
 .welcome > div.wrap {
   display: grid;
@@ -145,3 +145,19 @@
   html { scroll-behavior: auto; }
   .ited * { animation: none !important; transition: none !important; }
 }
+
+.whatsapp {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #12533d;
+  border: 1px solid #ffffff66;
+  color: white;
+}
+.whatsapp:hover { background: #176649; }

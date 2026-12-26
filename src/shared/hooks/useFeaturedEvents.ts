@@ -1,3 +1,4 @@
+import { maputoDate } from '@/shared/lib/maputoDate';
 import { useState, useEffect } from 'react';
 import { sanityClient, queries } from '@/cms/sanity/client';
 
@@ -23,7 +24,7 @@ export const useFeaturedEvents = () => {
     const fetchEvents = async () => {
       try {
         const result = await sanityClient.fetch(queries.featuredEvents, {
-          today: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Maputo' }).format(new Date()),
+          today: maputoDate(),
         });
         if (isMounted) {
           setEvents(Array.isArray(result) ? result : []);

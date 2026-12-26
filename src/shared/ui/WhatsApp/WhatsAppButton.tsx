@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { sanityClient, queries } from '@/cms/sanity/client';
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -28,39 +27,10 @@ export const WhatsAppButton: React.FC = () => {
   const whatsappUrl = `https://wa.me/${whatsappInfo.number}?text=${encodeURIComponent(whatsappInfo.message)}`;
 
   return (
-    <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9990] pointer-events-auto">
-      <motion.a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        initial={{ opacity: 0, scale: 0.8, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        whileHover={{ scale: 1.04, y: -2 }}
-        whileTap={{ scale: 0.96 }}
-        className="group relative flex items-center gap-3.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-[#0B101D]/95 hover:bg-[#0E1528] border border-white/10 hover:border-emerald-500/50 shadow-2xl backdrop-blur-2xl transition-all duration-300 overflow-hidden"
-        aria-label="Atendimento Online via WhatsApp"
-      >
-        {/* Subtle Ambient Emerald Radial Glow */}
-        <div className="absolute inset-0 bg-emerald-500/[0.06] group-hover:bg-emerald-500/[0.14] transition-all duration-500 pointer-events-none" />
-
-        {/* Status Indicator & Icon */}
-        <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shrink-0 shadow-subtle">
-          <WhatsAppIcon className="w-4 h-4" />
-          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse border-2 border-[#0B101D]" />
-        </div>
-
-        {/* Text Context (Responsive display) */}
-        <div className="flex flex-col text-left">
-          <span className="text-2xs uppercase tracking-[0.16em] font-bold text-emerald-400 group-hover:text-emerald-300 transition-colors">
-            Online
-          </span>
-          <span className="text-xs font-semibold text-slate-200 group-hover:text-white transition-colors leading-tight">
-            Falar no WhatsApp
-          </span>
-        </div>
-      </motion.a>
-    </div>
+    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
+      className="whatsapp" aria-label="Falar com a ITED pelo WhatsApp">
+      <WhatsAppIcon className="w-6 h-6" />
+    </a>
   );
 };
 

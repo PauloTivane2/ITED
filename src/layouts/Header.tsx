@@ -16,13 +16,20 @@ export function Header() {
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 960px)');
     const close = () => setOpen(false);
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !toggle.current?.closest('header')?.contains(event.target)) close();
+    };
+    document.addEventListener('pointerdown', outside);
     desktop.addEventListener('change', close);
-    return () => desktop.removeEventListener('change', close);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('pointerdown', outside);
+    };
   }, []);
 
   return (
     <header className="mast" onBlur={e => {
-      if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
     }} onKeyDown={e => {
       if (open && e.key === 'Escape') {
         setOpen(false);
