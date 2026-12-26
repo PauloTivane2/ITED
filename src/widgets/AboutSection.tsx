@@ -1,115 +1,28 @@
-import React from 'react';
-import { SectionContainer } from '../shared/SectionContainer';
-import { FadeUp, SlideIn } from '../styles/effect/motionVariants';
-import { Church, Globe, Heart } from 'lucide-react';
-import { urlFor } from '../cms/sanity/client';
+import { urlFor } from '@/cms/sanity/client';
 import { useAboutData } from '@/shared/hooks';
-import { AboutSkeleton } from '@/shared/ui/Skeleton';
 
-export const AboutSection: React.FC = () => {
-  const { aboutData: data, isLoading } = useAboutData();
-
-  const getIcon = (title: string) => {
-    const t = (title || '').toLowerCase();
-    if (t.includes('visão')) return <Church className="w-5 h-5" />;
-    if (t.includes('valor')) return <Heart className="w-5 h-5" />;
-    if (t.includes('missão')) return <Globe className="w-5 h-5" />;
-    return <Church className="w-5 h-5" />;
-  };
-
-  const image1 = data?.images?.[0] ? urlFor(data.images[0]).url() : "https://images.unsplash.com/photo-1437603568260-1950d3c00cb5?q=80&w=600&auto=format&fit=crop";
-  const image2 = data?.images?.[1] ? urlFor(data.images[1]).url() : "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=600&auto=format&fit=crop";
-
-  if (isLoading) {
-    return (
-      <SectionContainer background="dark" id="sobre">
-        <AboutSkeleton />
-      </SectionContainer>
-    );
-  }
-
+export function AboutSection() {
+  const { aboutData: data } = useAboutData();
+  const photo = data?.images?.find((item: {asset?: unknown}) => item?.asset);
   return (
-    <SectionContainer background="dark" id="sobre">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        
-        {/* Main Content Cluster (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col gap-8">
-          <FadeUp>
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full text-2xs uppercase tracking-[0.22em] font-bold text-accent bg-accent/10 border border-accent/25 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              {data?.kicker || 'Nossa Trajetória & Fé'}
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.12] mb-5">
-              {data?.titleLine1 || 'Fundada na'} <span className="text-accent font-serif italic font-normal">{data?.titleHighlight1 || 'Palavra'}</span>,<br />
-              {data?.titleLine2 || 'Movida pelo'} <span className="text-accent font-serif italic font-normal">{data?.titleHighlight2 || 'Amor'}</span>.
-            </h2>
-            <div className="h-0.5 w-16 bg-gradient-accent rounded-full opacity-70" />
-          </FadeUp>
-          
-          <FadeUp delay={0.1}>
-            <div className="flex flex-col gap-5 text-slate-300">
-              <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-                {data?.leadParagraph || (
-                  <>A <span className="text-accent font-bold">ITED</span> é um altar de adoração genuína e transformação espiritual dedicado a aproximar pessoas de Deus e manifestar o Seu Reino em Moçambique.</>
-                )}
-              </p>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm leading-relaxed text-slate-400">
-                <p>
-                  {data?.paragraph1 || (
-                    <>Sediada no <span className="font-semibold text-slate-200">Matacuane, Beira</span>, nossa congregação nasceu de um chamado profético. Sob a liderança do <span className="font-semibold text-slate-200">Apóstolo Rev. Clemente Raiva</span>, vivemos uma fé prática e acolhedora.</>
-                  )}
-                </p>
-                <p>
-                  {data?.paragraph2 || (
-                    <>Acreditamos no poder restaurador do Evangelho. Nossa comunidade oferece um ambiente onde cada vida encontra acolhimento pastoral, ensino edificante e direção divina.</>
-                  )}
-                </p>
-              </div>
-            </div>
-          </FadeUp>
-
-          {/* Pillar Cards (Vision, Values, Mission) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            {(data?.pillars || [
-              { title: 'Visão', description: 'Ser casa de adoração e restauração espiritual.' },
-              { title: 'Valores', description: 'Comunhão, Santidade e Amor ao Próximo.' },
-              { title: 'Missão', description: 'Edificar vidas e expandir o Reino de Deus.' }
-            ]).map((item: any, idx: number) => (
-              <FadeUp key={idx} delay={0.2 + idx * 0.08}>
-                <div className="p-6 rounded-2xl bg-[#0E1528]/90 border border-white/[0.10] hover:border-accent/50 transition-all duration-normal group hover:shadow-glow flex flex-col justify-between h-full backdrop-blur-xl">
-                  <div className="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center text-accent mb-4 group-hover:bg-accent group-hover:text-[#060911] transition-all shrink-0">
-                    {getIcon(item.title)}
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-1.5">{item.title}</h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
+    <section id="sobre" className="chapter">
+      <div className="wrap split">
+        <div>
+          <p className="rubric">{data?.kicker || 'A nossa igreja'}</p>
+          <h2>{data?.titleLine1 || 'Fundada na'} <em>{data?.titleHighlight1 || 'Palavra'}</em>,<br />
+            {data?.titleLine2 || 'movida pelo'} <em>{data?.titleHighlight2 || 'amor'}</em>.</h2>
+          {photo && <img className="portrait" loading="lazy" alt="" width="720" height="480"
+            src={urlFor(photo).width(720).height(480).fit('crop').auto('format').url()} />}
         </div>
-
-        {/* Image Grid (5 cols) */}
-        <div className="lg:col-span-5 grid grid-cols-2 gap-4 relative">
-          <SlideIn direction="left" className="flex flex-col gap-4 pt-8">
-            <div className="rounded-3xl overflow-hidden aspect-[4/5] relative shadow-dark-card border border-white/[0.10]">
-              <img src={image1} alt="Igreja adoração" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-            </div>
-          </SlideIn>
-          
-          <SlideIn direction="right" className="flex flex-col gap-4">
-            <div className="rounded-3xl overflow-hidden aspect-[4/5] relative shadow-dark-card border border-white/[0.10]">
-              <img src={image2} alt="Comunidade unida" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div className="bg-[#0E1528]/95 border border-white/[0.10] rounded-3xl p-6 text-white shadow-dark-card backdrop-blur-xl">
-              <h4 className="text-2xl font-black text-white tracking-tight mb-1">{data?.statsNumber || '7+'}</h4>
-              <p className="text-xs text-slate-300 leading-snug">{data?.statsLabel || 'Anos manifestando o amor de Deus e transformando vidas.'}</p>
-            </div>
-          </SlideIn>
+        <div className="story">
+          <p>{data?.leadParagraph || 'A Igreja Internacional Tenda do Encontro com Deus tem a sua sede no bairro de Matacuane, na cidade da Beira.'}</p>
+          <p>{data?.paragraph1 || 'Sob a liderança do Apóstolo Rev. Clemente Raiva, reunimo-nos para adorar a Deus, estudar a Bíblia e cuidar uns dos outros.'}</p>
+          {data?.paragraph2 && <p>{data.paragraph2}</p>}
+          {data?.pillars?.map((item: {title: string, description: string}) => (
+            <details key={item.title}><summary>{item.title}</summary><p>{item.description}</p></details>
+          ))}
         </div>
       </div>
-    </SectionContainer>
+    </section>
   );
-};
+}

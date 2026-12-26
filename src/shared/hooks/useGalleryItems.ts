@@ -24,10 +24,7 @@ export const useGalleryItems = () => {
     let isMounted = true;
     const fetchGallery = async () => {
       try {
-        const [result] = await Promise.all([
-          sanityClient.fetch(queries.galleryItems),
-          new Promise(resolve => setTimeout(resolve, 300))
-        ]);
+        const result = await sanityClient.fetch(queries.galleryItems);
         if (isMounted) {
           if (result && result.length > 0) {
             const flattenedItems = result.flatMap((album: any) => 
@@ -66,3 +63,4 @@ export const useGalleryItems = () => {
 };
 
 export default useGalleryItems;
+

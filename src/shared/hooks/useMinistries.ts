@@ -18,10 +18,7 @@ export const useMinistries = () => {
     let isMounted = true;
     const fetchMinistries = async () => {
       try {
-        const [result] = await Promise.all([
-          sanityClient.fetch(queries.ministries),
-          new Promise(resolve => setTimeout(resolve, 300))
-        ]);
+        const result = await sanityClient.fetch(queries.ministries);
         if (isMounted) {
           setMinistries(Array.isArray(result) ? result : []);
         }
@@ -48,3 +45,4 @@ export const useMinistries = () => {
 };
 
 export default useMinistries;
+

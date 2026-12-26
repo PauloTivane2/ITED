@@ -18,8 +18,8 @@ export const HomePage: React.FC = () => {
         canonical="/"
       />
       <HeroSection />
-      <AboutSection />
       <ServiceTimes />
+      <AboutSection />
       <MinistriesList />
       <EventsSection />
       <GallerySection />

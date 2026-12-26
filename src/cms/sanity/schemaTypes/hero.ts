@@ -13,7 +13,14 @@ export const heroSchema = defineType({
       initialValue: 'Seja bem-vindo à ITED • Baseados na fé',
     }),
     defineField({
+      name: 'subtitle',
+      title: 'Texto de apresentação',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
       name: 'typewriterWords',
+      hidden: true,
       title: 'Palavras do Typewriter',
       type: 'array',
       of: [{ type: 'string' }],
@@ -35,6 +42,7 @@ export const heroSchema = defineType({
     }),
     defineField({
       name: 'stats',
+      hidden: true,
       title: 'Estatísticas',
       type: 'array',
       of: [
@@ -73,3 +81,4 @@ export const heroSchema = defineType({
     prepare: () => ({ title: 'Hero Section' }),
   },
 });
+

@@ -22,10 +22,9 @@ export const useFeaturedEvents = () => {
     let isMounted = true;
     const fetchEvents = async () => {
       try {
-        const [result] = await Promise.all([
-          sanityClient.fetch(queries.featuredEvents),
-          new Promise(resolve => setTimeout(resolve, 300))
-        ]);
+        const result = await sanityClient.fetch(queries.featuredEvents, {
+          today: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Maputo' }).format(new Date()),
+        });
         if (isMounted) {
           setEvents(Array.isArray(result) ? result : []);
         }
@@ -52,3 +51,4 @@ export const useFeaturedEvents = () => {
 };
 
 export default useFeaturedEvents;
+

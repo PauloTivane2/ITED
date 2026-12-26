@@ -21,10 +21,7 @@ export const useServices = () => {
     let isMounted = true;
     const fetchServices = async () => {
       try {
-        const [result] = await Promise.all([
-          sanityClient.fetch(queries.serviceTimes),
-          new Promise(resolve => setTimeout(resolve, 300))
-        ]);
+        const result = await sanityClient.fetch(queries.serviceTimes);
         if (isMounted) {
           setServices(Array.isArray(result) ? result : []);
         }
@@ -51,3 +48,4 @@ export const useServices = () => {
 };
 
 export default useServices;
+
