@@ -14,7 +14,6 @@ export function ServiceTimes() {
         </div>
         <div aria-live="polite" aria-busy={isLoading}>
           {isLoading ? <p>A consultar a programação…</p> : <>
-            {!services.length && <p className="notice">Programação anterior. <a href="tel:+258848083482">Confirme por telefone</a> antes da visita.</p>}
             <ul>{schedule.map(service => (
               <li key={service._id || service.day + service.name}>
                 <strong>{service.day}</strong>
@@ -22,6 +21,7 @@ export function ServiceTimes() {
                 <div>{service.name}{service.description && <small>{service.description}</small>}</div>
               </li>
             ))}</ul>
+            {!services.length && <p className="notice">Horários da programação anterior. <a href="tel:+258848083482">Confirme por telefone</a> antes da visita.</p>}
           </>}
         </div>
       </div>
