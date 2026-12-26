@@ -37,7 +37,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
         {children}
       </main>
       {!isIframe && <Footer />}
-      <WhatsAppButton />
+      {location.pathname !== '/' && <WhatsAppButton />}
     </div>
   );
 };

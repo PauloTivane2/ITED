@@ -7,7 +7,7 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export const WhatsAppButton: React.FC = () => {
+export const WhatsAppButton: React.FC<{ inline?: boolean }> = ({ inline }) => {
   const [whatsappInfo, setWhatsappInfo] = useState<{ number: string; message: string }>({
     number: "258844203117",
     message: "A paz do Senhor! Gostaria de pedir uma oração ou obter mais informações sobre a ITED."
@@ -28,8 +28,8 @@ export const WhatsAppButton: React.FC = () => {
 
   return (
     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
-      className="whatsapp" aria-label="Falar com a ITED pelo WhatsApp">
-      <WhatsAppIcon className="w-6 h-6" />
+      className={inline ? "whatsapp-inline" : "whatsapp"} aria-label="Falar com a ITED pelo WhatsApp">
+      <WhatsAppIcon className="w-6 h-6" />{inline && "Falar pelo WhatsApp"}
     </a>
   );
 };

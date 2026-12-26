@@ -8,6 +8,7 @@ const calendarDate = new Intl.DateTimeFormat('pt-MZ', {
 
 export function EventsSection() {
   const { events, isLoading, error } = useFeaturedEvents();
+  if (!isLoading && !error && !events.length) return null;
   return (
     <section id="eventos" className="paper">
       <div className="wrap split">

@@ -2,8 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Input } from '../../../shared/Input';
 import { Button } from '../../../shared/Button';
 import { SectionContainer } from '../../../shared/SectionContainer';
-import { Lock, HeartHandshake, Mail, Send, CheckCircle2, ChevronDown, ArrowRight } from 'lucide-react';
-import { MapContent } from '../../../widgets/sections/mapa/mapa';
+import { Send, CheckCircle2, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { WhatsAppButton } from '@/shared/ui/WhatsApp/WhatsAppButton';
 import { emailApi } from '../../../services/email/email.service';
 
 interface ContactData {
@@ -125,12 +125,12 @@ export const ContactForm: React.FC = () => {
             <div className="w-16 h-16 bg-accent/10 text-accent rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-8 h-8 text-accent" />
             </div>
-            <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-3 tracking-tight">Mensagem Enviada!</h3>
+            <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-3 tracking-tight">Mensagem enviada</h3>
             <p className="text-slate-400 text-sm leading-relaxed mb-8">
-              Agradecemos o seu contacto. A nossa equipe irá ler atentamente e retornará com a maior brevidade possível.
+              Agradecemos o seu contacto. A nossa equipa recebeu a sua mensagem.
             </p>
             <Button onClick={() => setIsSuccess(false)} variant="outline" fullWidth size="lg">
-              Enviar Outra Mensagem
+              Enviar outra mensagem
             </Button>
           </div>
         </div>
@@ -148,31 +148,12 @@ export const ContactForm: React.FC = () => {
             <p className="rubric">Contactos</p>
             <h2>Fale connosco</h2>
 
-            <div className="p-5 rounded-2xl bg-[#0B101D] border border-white/[0.08] mb-6">
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed italic font-serif">
-                "Alegrai-vos na esperança, sede pacientes na tribulação, perseverai na oração."
-              </p>
-              <span className="text-accent text-xs font-bold mt-2 block tracking-wider uppercase not-italic">— Romanos 12:12</span>
-            </div>
-
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-              Seja para um pedido de oração, apoio pastoral ou esclarecimento de dúvidas sobre a congregação, nossa equipe ministerial está à sua disposição.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            {[
-              { icon: <Lock className="w-4 h-4" />, text: 'Confidencialidade e sigilo pastoral garantidos.' },
-              { icon: <HeartHandshake className="w-4 h-4" />, text: 'Pedidos encaminhados diretamente ao ministério de intercessão.' },
-              { icon: <Mail className="w-4 h-4" />, text: 'Retorno célere e atencioso por parte da nossa equipe.' },
-            ].map((signal) => (
-              <div key={signal.text} className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#0B101D] border border-white/[0.08] shadow-dark-card">
-                <div className="w-8 h-8 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">
-                  {signal.icon}
-                </div>
-                <span className="text-xs text-slate-300 font-medium">{signal.text}</span>
-              </div>
-            ))}
+            <p>Para um pedido de oração, apoio pastoral ou informações sobre a igreja, escreva-nos ou fale connosco pelo WhatsApp.</p>
+            <WhatsAppButton inline />
+            <iframe className="location-map" title="Localização da ITED em Matacuane"
+              loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=-19.828316,34.875677+(ITED)&amp;z=16&amp;output=embed" />
+            <a className="inline-link" href="https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69" target="_blank" rel="noopener noreferrer">Matacuane, Beira · Abrir mapa <ArrowUpRight size={16} /></a>
           </div>
         </div>
 
@@ -181,7 +162,7 @@ export const ContactForm: React.FC = () => {
           <div className="bg-[#080E1C]/65 backdrop-blur-xl rounded-2xl p-6 sm:p-9 shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-white/[0.08] relative overflow-hidden">
             <form onSubmit={handleSubmit} className="relative flex flex-col gap-5">
               <Input
-                label="Nome Completo *"
+                label="Nome completo *"
                 name="name"
                 placeholder="Seu nome completo"
                 value={formData.name}
@@ -225,7 +206,7 @@ export const ContactForm: React.FC = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     onFocus={() => setIsDropdownOpen(true)}
-                    placeholder="Selecione ou digite o assunto..."
+                    placeholder="Escolha ou escreva um assunto"
                     disabled={isSubmitting}
                     autoComplete="off"
                     className={`
@@ -248,7 +229,7 @@ export const ContactForm: React.FC = () => {
                 )}
 
                 {/* Dropdown Menu */}
-                <div className={`
+                <div hidden={!isDropdownOpen} className={`
                   absolute z-20 top-[calc(100%+0.5rem)] left-0 right-0 bg-[#0A1020] rounded-xl shadow-2xl border border-white/[0.12] overflow-hidden text-sm font-medium
                   transition-all duration-200 origin-top backdrop-blur-2xl
                   ${isDropdownOpen ? 'opacity-100 scale-y-100 pointer-events-auto' : 'opacity-0 scale-y-95 pointer-events-none'}
@@ -283,7 +264,7 @@ export const ContactForm: React.FC = () => {
               {/* Descrição Textarea */}
               <div className="flex flex-col gap-1.5 w-full group">
                 <label htmlFor="message" className="text-2xs font-semibold uppercase tracking-[0.14em] text-slate-400 group-focus-within:text-[#D4AF37] transition-colors duration-150">
-                  Mensagem / Descrição *
+                  Mensagem *
                 </label>
                 <textarea
                   id="message"
@@ -315,18 +296,16 @@ export const ContactForm: React.FC = () => {
                 className="mt-2 h-11 px-6 rounded-xl font-semibold text-[#070C18] bg-[#D4AF37] hover:bg-[#E2BE4B] border border-[#FFF5DC]/50 shadow-[0_1px_2px_rgba(0,0,0,0.4),0_0_16px_rgba(212,175,55,0.22)] hover:shadow-[0_0_24px_rgba(212,175,55,0.38)] transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] text-sm"
               >
                 {isSubmitting ? (
-                  <span>Enviando mensagem...</span>
+                  <span>A enviar…</span>
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    <span>Enviar Mensagem</span>
+                    <span>Enviar mensagem</span>
                   </>
                 )}
               </button>
 
-              <p className="text-center text-2xs text-slate-500 mt-0.5">
-                Todas as informações são confidenciais e protegidas.
-              </p>
+
 
               {submitError && (
                 <div className="mt-2 p-3.5 rounded-xl bg-red-950/40 border border-red-500/30 text-xs text-red-400 font-medium text-center">
@@ -338,37 +317,6 @@ export const ContactForm: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Map Integration */}
-      <div className="w-full mt-16 pt-12 sm:mt-20 sm:pt-16 border-t border-white/[0.06]">
-        <div className="max-w-4xl mx-auto text-center mb-10">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full text-2xs uppercase tracking-[0.22em] font-bold text-accent bg-accent/10 border border-accent/25 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            Localização & Acesso
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
-            Venha nos <span className="font-serif italic font-normal text-accent">Visitar</span>
-          </h3>
-          <p className="text-slate-400 text-sm">
-            Nossa sede principal está localizada em <span className="text-white font-bold">Matacuane, Beira</span>.
-          </p>
-        </div>
-        
-        <MapContent />
-        
-        <div className="mt-10 text-center">
-          <p className="text-slate-400 text-sm mb-4">
-            Procura outras congregações? Temos templos ativos em diversos bairros e províncias.
-          </p>
-          <a
-            href="/paroquias"
-            className="inline-flex items-center gap-2 text-sm font-bold text-accent hover:underline decoration-2 underline-offset-4"
-          >
-            <span>Ver Todas as Paróquias</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
     </SectionContainer>
   );
 };
-
