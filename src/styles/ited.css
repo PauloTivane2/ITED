@@ -208,3 +208,25 @@
 }
 .ited main :is(h1,h2,h3) .font-serif { font-style: normal; font-weight: inherit; color: inherit; }
 .ited footer h3 { font: 400 12px/1.4 var(--mono); letter-spacing: .04em; }
+
+.ited-title {
+  border-bottom: 1px solid #191c2133;
+  padding-bottom: clamp(22px, 3vw, 42px);
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+.ited-title h1 {
+  font: 600 clamp(42px, 9vw, 128px)/.98 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  margin-top: 18px;
+  text-wrap: balance;
+}
+.ited-title a:hover { text-decoration: underline; }
+.album-tabs { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 20px; }
+.album-tabs button { min-height: 44px; border-bottom: 2px solid transparent; }
+.album-tabs button[aria-pressed=true] { border-color: currentColor; color: var(--accent); }
+.ited .album { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.ited .album img[hidden] { display: none; }
+.ited main:has(.ited-title) { background: var(--paper); color: var(--ink); }
+.ited main:has(.ited-title) .chapter { min-height: 55svh; }
+.ited #galeria [role=status] .inline-link { margin-top: 12px; }
