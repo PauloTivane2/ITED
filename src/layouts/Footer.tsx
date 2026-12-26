@@ -84,14 +84,14 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-bold text-xs uppercase tracking-[0.18em] mb-6 text-accent">Navegação Oficial</h3>
+            <h3 className="font-bold text-xs uppercase tracking-[0.18em] mb-6 text-accent">Navegação</h3>
             <ul className="flex flex-col gap-3">
               {[
                 { label: 'Início', href: '/' },
                 { label: 'Sobre Nós', href: '/#sobre' },
                 { label: 'Nossos Ministérios', href: '/#ministerios' },
-                { label: 'Eventos', href: '/#eventos' },
-                { label: 'Galeria', href: '/#galeria' },
+                { label: 'Eventos', href: '/calendario' },
+                { label: 'Galeria', href: '/galeria' },
                 { label: 'Paróquias', href: '/paroquias' },
                 { label: 'Contacto', href: '/#contato' },
               ].map((link) => (
@@ -119,7 +119,7 @@ export const Footer: React.FC = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="font-bold text-xs uppercase tracking-[0.18em] mb-6 text-accent">Contactos Oficiais</h3>
+            <h3 className="font-bold text-xs uppercase tracking-[0.18em] mb-6 text-accent">Contactos</h3>
             <ul className="flex flex-col gap-4 text-xs sm:text-sm text-slate-300">
               {[
                 { icon: <Phone className="w-4 h-4" />, text: phone, href: `tel:${phone.replace(/[^+0-9]/g, '')}` },

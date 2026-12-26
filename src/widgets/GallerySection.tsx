@@ -36,6 +36,8 @@ export const GallerySection: React.FC = () => {
   const media = galleryItems.filter(item => item.type === 'youtube' ? item.youtubeUrl :
     item.type === 'video' ? item.videoUrl : item.imageUrl).slice(0, 6);
 
+  if (!isLoading && !error && !media.length) return null;
+
   return (
     <section id="galeria" className="chapter">
       <div className="wrap">

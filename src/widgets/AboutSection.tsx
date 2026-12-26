@@ -1,7 +1,8 @@
+import type { HeroData } from '@/shared/hooks';
 import { urlFor } from '@/cms/sanity/client';
 import { useAboutData } from '@/shared/hooks';
 
-export function AboutSection() {
+export function AboutSection({ heroData }: { heroData?: HeroData | null }) {
   const { aboutData: data } = useAboutData();
   const photo = data?.images?.find((item: {asset?: unknown}) => item?.asset);
   return (
@@ -23,6 +24,10 @@ export function AboutSection() {
           ))}
         </div>
       </div>
+      <figure className="wrap scripture">
+        <blockquote>“{heroData?.bibleText || 'E falava o Senhor a Moisés face a face, como qualquer fala com o seu amigo.'}”</blockquote>
+        <figcaption className="rubric">{heroData?.bibleReference || 'Êxodo 33:11'}</figcaption>
+      </figure>
     </section>
   );
 }

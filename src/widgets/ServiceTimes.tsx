@@ -1,29 +1,28 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useServices } from '@/shared/hooks';
+import { previousProgramme } from '../data/services';
 
 export function ServiceTimes() {
-  const { services, isLoading, error } = useServices();
+  const { services, isLoading } = useServices();
+  const schedule = services.length ? services : previousProgramme;
   return (
-    <section id="horarios" className="paper">
-      <div className="wrap split">
-        <div>
-          <p className="rubric">Durante a semana</p>
-          <h2>Horários dos cultos</h2>
-          <p>Sede da ITED · Matacuane, Beira</p>
-          <a className="inline-link" href="https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69" target="_blank" rel="noopener noreferrer">Ver no mapa <ArrowUpRight /></a>
+    <section id="horarios" className="programme" aria-labelledby="cultos">
+      <div className="wrap">
+        <div className="chapter-head">
+          <h2 id="cultos">Horários dos cultos</h2>
+          <a className="inline-link" href="/calendario">Calendário <ArrowUpRight size={17} /></a>
         </div>
-        <div aria-live="polite">
-          {isLoading ? <p>A carregar horários…</p> : services.length ? (
-            <ul>{services.map(service => (
+        <div aria-live="polite" aria-busy={isLoading}>
+          {isLoading ? <p>A consultar a programação…</p> : <>
+            {!services.length && <p className="notice">Programação anterior. <a href="tel:+258848083482">Confirme por telefone</a> antes da visita.</p>}
+            <ul>{schedule.map(service => (
               <li key={service._id || service.day + service.name}>
                 <strong>{service.day}</strong>
-                <div>{service.name}{service.description && <small>{service.description}</small>}</div>
                 <b>{service.time}</b>
+                <div>{service.name}{service.description && <small>{service.description}</small>}</div>
               </li>
             ))}</ul>
-          ) : (
-            <p>{error ? 'Não foi possível carregar os horários.' : 'Ainda não há horários publicados.'} <a className="inline-link" href="tel:+258848083482">Ligue para confirmar</a></p>
-          )}
+          </>}
         </div>
       </div>
     </section>

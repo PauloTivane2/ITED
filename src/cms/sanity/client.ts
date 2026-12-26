@@ -38,7 +38,7 @@ export const queries = {
   about: `*[_type == "about"][0]`,
 
   /** Todos os ministérios, ordenados */
-  ministries: `*[_type == "ministry"] | order(order asc) {
+  ministries: `*[_type == "ministry" && !(lower(title) in ["teste", "teste apenas"])] | order(order asc) {
     _id, title, description,
     "image": image.asset->url
   }`,
@@ -61,11 +61,11 @@ export const queries = {
   }`,
 
   /** Itens da galeria (Álbuns), ordenados */
-  galleryItems: `*[_type == "gallery"] | order(order asc) {
+  galleryItems: `*[_type == "gallery" && !(lower(coalesce(title, "")) in ["teste", "teste apenas"])] | order(order asc) {
     _id,
     title,
     featured,
-    items[] {
+    items[!(lower(coalesce(title, "")) in ["teste", "teste apenas"])] {
       "id": _key,
       title,
       type,

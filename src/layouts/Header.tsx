@@ -4,8 +4,8 @@ import { Menu, X } from 'lucide-react';
 
 const links = [
   ['Horários', '/#horarios'], ['A igreja', '/#sobre'],
-  ['Ministérios', '/#ministerios'], ['Eventos', '/#eventos'],
-  ['Galeria', '/#galeria'], ['Paróquias', '/paroquias'],
+  ['Ministérios', '/#ministerios'], ['Agenda', '/calendario'],
+  ['Galeria', '/galeria'], ['Paróquias', '/paroquias'],
 ];
 
 export function Header() {
@@ -39,8 +39,9 @@ export function Header() {
       <div className="wrap">
         <a className="skip" href="#conteudo">Saltar para o conteúdo</a>
         <Link to="/" aria-label="ITED — Início" onClick={() => setOpen(false)}>
-          <img src="/ited.svg" width="128" height="35" alt="ITED" />
+          <img src="/ited-light.svg" width="128" height="35" alt="ITED" />
         </Link>
+        <Link className="short-hours" to="/#horarios" onClick={() => setOpen(false)}>Horários</Link>
         <button ref={toggle} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? 'Fechar' : 'Menu'} {open ? <X /> : <Menu />}
         </button>
