@@ -1,3 +1,4 @@
+import { GalleryPage } from '../../pages/gallery/Gallery.page';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { HomePage } from '../../pages/home/Home.page';
 import { ErrorPage } from '../../pages/error/Error.page';
@@ -9,11 +10,8 @@ const router = createBrowserRouter([
     errorElement: <ErrorPage /> 
   },
   { 
-    path: '/galeria', 
-    lazy: async () => ({
-      Component: (await import('../../pages/gallery/Gallery.page')).GalleryPage,
-    }),
-    hydrateFallbackElement: <p role="status" className="p-8">A carregar…</p>,
+    path: '/galeria',
+    element: <GalleryPage />,
     errorElement: <ErrorPage /> 
   },
   { 
