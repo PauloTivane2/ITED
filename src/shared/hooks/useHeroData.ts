@@ -23,10 +23,7 @@ export const useHeroData = () => {
     let isMounted = true;
     const fetchHeroData = async () => {
       try {
-        const [result] = await Promise.all([
-          sanityClient.fetch(queries.hero),
-          new Promise(resolve => setTimeout(resolve, 300)) // Guarantee smooth skeleton presentation
-        ]);
+        const result = await sanityClient.fetch(queries.hero);
         if (isMounted && result) {
           setHeroData(result);
         }
@@ -49,3 +46,4 @@ export const useHeroData = () => {
 };
 
 export default useHeroData;
+

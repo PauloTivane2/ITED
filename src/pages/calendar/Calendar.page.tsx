@@ -1,3 +1,4 @@
+import { maputoDate } from '@/shared/lib/maputoDate';
 import React, { useState, useEffect } from 'react';
 import { PageLayout } from '../../layouts/PageLayout';
 import { ChevronLeft, ChevronRight, Clock, MapPin } from 'lucide-react';
@@ -17,7 +18,8 @@ function getFirstDay(year: number, month: number) {
 }
 
 export const CalendarPage: React.FC = () => {
-  const today = new Date();
+  const todayKey = maputoDate();
+  const today = new Date(todayKey + 'T12:00');
   const [viewYear, setViewYear] = useState(today.getFullYear());
   const [viewMonth, setViewMonth] = useState(today.getMonth());
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -28,7 +30,7 @@ export const CalendarPage: React.FC = () => {
     let isMounted = true;
     const fetchEvents = async () => {
       try {
-        const startDate = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0];
+        const startDate = todayKey.slice(0, 8) + '01';
         const result = await sanityClient.fetch(queries.upcomingEvents, { today: startDate });
         if (isMounted && result) {
           setEvents(result);
@@ -45,22 +47,24 @@ export const CalendarPage: React.FC = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [todayKey]);
 
   const daysInMonth = getDaysInMonth(viewYear, viewMonth);
   const firstDay = getFirstDay(viewYear, viewMonth);
 
   const prevMonth = () => {
+    setSelectedDate(null);
     if (viewMonth === 0) { setViewMonth(11); setViewYear(y => y - 1); }
     else setViewMonth(m => m - 1);
   };
   const nextMonth = () => {
+    setSelectedDate(null);
     if (viewMonth === 11) { setViewMonth(0); setViewYear(y => y + 1); }
     else setViewMonth(m => m + 1);
   };
 
   const eventsThisMonth = events.filter(e => {
-    const d = new Date(e.date);
+    const d = new Date(e.date + 'T12:00');
     return d.getFullYear() === viewYear && d.getMonth() === viewMonth;
   });
 
@@ -71,7 +75,7 @@ export const CalendarPage: React.FC = () => {
   });
 
   const selectedEvents = selectedDate ? (eventsByDate[selectedDate] || []) : null;
-  const upcomingEvents = events.filter(e => new Date(e.date) >= today).sort((a,b) => a.date.localeCompare(b.date));
+  const upcomingEvents = events.filter(e => e.date >= todayKey).sort((a,b) => a.date.localeCompare(b.date));
 
   const pad = (n: number) => String(n).padStart(2, '0');
   const dateStr = (day: number) => `${viewYear}-${pad(viewMonth + 1)}-${pad(day)}`;
@@ -113,13 +117,13 @@ export const CalendarPage: React.FC = () => {
             <div className="bg-[#0E1528]/90 rounded-3xl border border-white/[0.10] shadow-dark-card overflow-hidden backdrop-blur-2xl">
               {/* Calendar header */}
               <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.08] bg-white/[0.03]">
-                <button onClick={prevMonth} className="w-10 h-10 rounded-xl hover:bg-white/[0.08] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-subtle">
+                <button aria-label="Mês anterior" onClick={prevMonth} className="w-10 h-10 rounded-xl hover:bg-white/[0.08] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-subtle">
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <h2 className="font-bold text-lg sm:text-xl text-white tracking-tight">
                   {MONTH_NAMES[viewMonth]} <span className="text-accent font-serif italic">{viewYear}</span>
                 </h2>
-                <button onClick={nextMonth} className="w-10 h-10 rounded-xl hover:bg-white/[0.08] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-subtle">
+                <button aria-label="Mês seguinte" onClick={nextMonth} className="w-10 h-10 rounded-xl hover:bg-white/[0.08] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-subtle">
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
@@ -140,11 +144,14 @@ export const CalendarPage: React.FC = () => {
                   const day = i + 1;
                   const ds = dateStr(day);
                   const hasEvent = !!eventsByDate[ds];
-                  const isToday = ds === `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+                  const isToday = ds === todayKey;
                   const isSelected = selectedDate === ds;
                   return (
                     <button
                       key={day}
+                      aria-pressed={isSelected}
+                      aria-current={isToday ? 'date' : undefined}
+                      aria-label={`${day} de ${MONTH_NAMES[viewMonth]}${hasEvent ? ', com eventos' : ''}`}
                       onClick={() => setSelectedDate(isSelected ? null : ds)}
                       className={`min-h-[76px] p-2 sm:p-2.5 border-b border-r border-white/[0.05] text-left transition-colors relative group ${
                         isSelected
@@ -176,7 +183,7 @@ export const CalendarPage: React.FC = () => {
             {selectedEvents !== null && (
               <div className="mt-8">
                 <h3 className="font-bold text-white mb-4 text-lg">
-                  {selectedDate && `Eventos em ${new Date(selectedDate + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}`}
+                  {selectedDate && `Eventos em ${new Date(selectedDate + 'T12:00').toLocaleDateString('pt-MZ', { day: 'numeric', month: 'long' })}`}
                 </h3>
                 {selectedEvents.length === 0 ? (
                   <div className="bg-[#0E1528]/90 rounded-2xl border border-white/[0.10] p-8 text-center text-slate-400 text-sm">
@@ -265,3 +272,4 @@ function EventCard({ event }: { event: any }) {
 }
 
 export default CalendarPage;
+

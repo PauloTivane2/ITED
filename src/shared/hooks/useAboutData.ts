@@ -9,10 +9,7 @@ export const useAboutData = () => {
     let isMounted = true;
     const fetchAboutData = async () => {
       try {
-        const [result] = await Promise.all([
-          sanityClient.fetch(queries.about),
-          new Promise(resolve => setTimeout(resolve, 300))
-        ]);
+        const result = await sanityClient.fetch(queries.about);
         if (isMounted && result) {
           setAboutData(result);
         }
@@ -35,3 +32,4 @@ export const useAboutData = () => {
 };
 
 export default useAboutData;
+

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { sanityClient, queries } from '../cms/sanity/client';
 
@@ -46,35 +47,8 @@ export const Footer: React.FC = () => {
   const tagline = config?.tagline || 'Tenda do Encontro com Deus';
   const description = config?.metaDescription || 'Uma comunidade cristã dedicada à fé, comunhão e transformação espiritual. Nossa missão é aproximar pessoas de Deus através do amor e da palavra.';
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.includes('#')) {
-      const [path, hash] = href.split('#');
-      const targetPath = path || '/';
-      const isCurrentPage = window.location.pathname === targetPath || (window.location.pathname === '/' && targetPath === '/');
-
-      if (isCurrentPage) {
-        e.preventDefault();
-        const element = document.getElementById(hash);
-        if (element) {
-          const headerOffset = 90;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-          window.scrollTo({
-            top: Math.max(0, offsetPosition),
-            behavior: 'smooth'
-          });
-          window.history.pushState(null, '', href);
-        }
-      }
-    }
-  };
-
   return (
     <footer className="relative bg-[#060911] text-white overflow-hidden border-t border-white/[0.08]">
-      {/* Decorative gradient orbs */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-highlight/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative container mx-auto px-5 sm:px-8 lg:px-12 max-w-7xl pt-14 sm:pt-18 lg:pt-22 pb-10 sm:pb-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-16 mb-14 sm:mb-18">
@@ -82,13 +56,7 @@ export const Footer: React.FC = () => {
           {/* Brand */}
           <div className="lg:col-span-1 flex flex-col gap-5">
             <a href="/" className="flex items-center gap-3.5 group">
-              <div className="w-11 h-11 bg-[#0E1528] border border-white/20 rounded-xl flex items-center justify-center text-accent font-extrabold text-xl shadow-subtle group-hover:border-accent/60 transition-all">
-                <span className="font-serif italic font-bold">I</span>
-              </div>
-              <div>
-                <span className="font-black text-xl tracking-tight block text-white group-hover:text-accent transition-colors">ITED</span>
-                <span className="text-slate-400 text-2xs uppercase tracking-[0.18em] font-semibold">{tagline}</span>
-              </div>
+              <img src="/ited.svg" width="152" height="42" alt={`ITED — ${tagline}`} />
             </a>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-normal">
               {description}
@@ -99,7 +67,7 @@ export const Footer: React.FC = () => {
                 { label: 'facebook', icon: <FacebookIcon className="w-4 h-4 text-slate-300 group-hover:text-[#060911] transition-colors" />, href: facebookUrl },
                 { label: 'instagram', icon: <InstagramIcon className="w-4 h-4 text-slate-300 group-hover:text-[#060911] transition-colors" />, href: instagramUrl },
                 { label: 'youtube', icon: <YoutubeIcon className="w-4 h-4 text-slate-300 group-hover:text-[#060911] transition-colors" />, href: youtubeUrl },
-              ].map((social) => (
+              ].filter(item => item.href !== '#').map((social) => (
                 <a 
                   key={social.label}
                   href={social.href}
@@ -125,17 +93,16 @@ export const Footer: React.FC = () => {
                 { label: 'Eventos', href: '/#eventos' },
                 { label: 'Galeria', href: '/#galeria' },
                 { label: 'Paróquias', href: '/paroquias' },
-                { label: 'Contato', href: '/#contato' },
+                { label: 'Contacto', href: '/#contato' },
               ].map((link) => (
                 <li key={link.label}>
-                  <a 
-                    href={link.href} 
-                    onClick={(e) => handleNavClick(e, link.href)}
+                  <Link
+                    to={link.href} 
                     className="text-slate-300 hover:text-white text-xs sm:text-sm transition-all duration-fast hover:translate-x-1 inline-flex items-center gap-2 group font-medium"
                   >
                     <span className="w-0 group-hover:w-2 h-0.5 bg-accent transition-all duration-fast rounded-full" />
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -143,24 +110,11 @@ export const Footer: React.FC = () => {
 
           {/* Service Schedule */}
           <div>
-            <h3 className="font-bold text-xs uppercase tracking-[0.18em] mb-6 text-accent">Cultos & Encontros</h3>
-            <ul className="flex flex-col gap-3 text-xs sm:text-sm">
-              {[
-                { day: 'Segunda', service: 'Intercessão', time: '17:00' },
-                { day: 'Quinta', service: 'Ensino', time: '17:30' },
-                { day: 'Sexta', service: 'Mulheres', time: '16:00' },
-                { day: 'Sábado', service: 'Jejum e Libert.', time: '09:00' },
-                { day: 'Domingo', service: 'Culto de Manhã', time: '09:00' },
-              ].map((item) => (
-                <li key={item.day} className="flex items-center justify-between pb-2.5 border-b border-white/[0.06] last:border-0">
-                  <div>
-                    <span className="text-slate-200 font-semibold block">{item.day}</span>
-                    <span className="text-slate-400 text-2xs">{item.service}</span>
-                  </div>
-                  <span className="font-bold text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full text-2xs">{item.time}</span>
-                </li>
-              ))}
-            </ul>
+            <h3 className="font-bold text-xs uppercase tracking-[0.18em] mb-6 text-accent">Cultos e encontros</h3>
+            <div className="flex flex-col gap-3 text-sm">
+              <Link to="/#horarios">Horários dos cultos</Link>
+              <Link to="/calendario">Calendário</Link>
+            </div>
           </div>
 
           {/* Contact */}
@@ -168,7 +122,7 @@ export const Footer: React.FC = () => {
             <h3 className="font-bold text-xs uppercase tracking-[0.18em] mb-6 text-accent">Contactos Oficiais</h3>
             <ul className="flex flex-col gap-4 text-xs sm:text-sm text-slate-300">
               {[
-                { icon: <Phone className="w-4 h-4" />, text: phone, href: `tel:${phone.replace(/\D/g, '')}` },
+                { icon: <Phone className="w-4 h-4" />, text: phone, href: `tel:${phone.replace(/[^+0-9]/g, '')}` },
                 { icon: <Mail className="w-4 h-4" />, text: email, href: `mailto:${email}` },
                 { icon: <MapPin className="w-4 h-4" />, text: address, href: 'https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69' },
               ].map((item, i) => (
@@ -195,3 +149,4 @@ export const Footer: React.FC = () => {
     </footer>
   );
 };
+

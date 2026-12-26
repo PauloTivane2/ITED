@@ -145,13 +145,8 @@ export const ContactForm: React.FC = () => {
         {/* Left Side (5 cols) */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div>
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full text-2xs uppercase tracking-[0.22em] font-bold text-accent bg-accent/10 border border-accent/25 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              Canal de Atendimento
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.15] mb-5">
-              Fale <span className="font-serif italic font-normal text-accent">Conosco</span>
-            </h2>
+            <p className="rubric">Contactos</p>
+            <h2>Fale connosco</h2>
 
             <div className="p-5 rounded-2xl bg-[#0B101D] border border-white/[0.08] mb-6">
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed italic font-serif">
@@ -376,3 +371,4 @@ export const ContactForm: React.FC = () => {
     </SectionContainer>
   );
 };
+
