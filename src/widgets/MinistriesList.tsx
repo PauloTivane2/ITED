@@ -1,3 +1,4 @@
+import { Photo } from '@/shared/Photo';
 import { useMinistries } from '@/shared/hooks';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -15,7 +16,7 @@ export function MinistriesList() {
           <div className="ministries">
             {ministries.map(item => (
               <article key={item._id || item.title}>
-                {item.image && <img loading="lazy" src={item.image} alt="" />}
+                {item.image && <Photo className="directory-photo" src={item.image} />}
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>

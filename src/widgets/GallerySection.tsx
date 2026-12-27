@@ -1,3 +1,4 @@
+import { Photo } from '@/shared/Photo';
 import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
 import { IframeModal } from '../shared/IframeModal';
@@ -73,7 +74,7 @@ export const GallerySection: React.FC<{ full?: boolean }> = ({ full = false }) =
               const preview = item.thumbnailUrl || item.imageUrl;
               return (
                 <button key={JSON.stringify([item.albumTitle, item._id])} onClick={() => openModal(item)} aria-haspopup="dialog">
-                  {preview && <img alt="" loading="lazy" src={preview} onError={e => { e.currentTarget.hidden = true; }} />}
+                  {preview && <Photo src={preview} />}
                   <span>{item.type !== 'image' && <Play size={18} />}{item.title || 'Abrir registo'}</span>
                 </button>
               );

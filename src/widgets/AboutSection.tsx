@@ -1,10 +1,10 @@
 import type { HeroData } from '@/shared/hooks';
-import { urlFor } from '@/cms/sanity/client';
+import { Photo } from '@/shared/Photo';
 import { useAboutData } from '@/shared/hooks';
 
 export function AboutSection({ heroData }: { heroData?: HeroData | null }) {
   const { aboutData: data } = useAboutData();
-  const photo = data?.images?.find((item: {asset?: unknown}) => item?.asset);
+  const photo = data?.images?.find((item: { photoUrl?: string }) => item?.photoUrl);
   return (
     <section id="sobre" className="chapter">
       <div className="wrap split">
@@ -12,8 +12,7 @@ export function AboutSection({ heroData }: { heroData?: HeroData | null }) {
           <p className="rubric">{data?.kicker || 'A nossa igreja'}</p>
           <h2>{data?.titleLine1 || 'Fundada na'} <em>{data?.titleHighlight1 || 'Palavra'}</em>,<br />
             {data?.titleLine2 || 'movida pelo'} <em>{data?.titleHighlight2 || 'amor'}</em>.</h2>
-          {photo && <img className="portrait" loading="lazy" alt="" width="720" height="480"
-            src={urlFor(photo).width(720).height(480).fit('crop').auto('format').url()} />}
+          {photo && <Photo className="about-photo" src={photo.photoUrl} alt={photo.alt || ''} />}
         </div>
         <div className="story">
           <p>{data?.leadParagraph || 'A Igreja Internacional Tenda do Encontro com Deus tem a sua sede no bairro de Matacuane, na cidade da Beira.'}</p>
