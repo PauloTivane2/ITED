@@ -1,3 +1,4 @@
+// Run after npm run build with playwright-core@1.51.1 and @sparticuz/chromium@133.0.0 installed.
 const {chromium} = require('playwright-core');
 const binary = require('@sparticuz/chromium');
 const {preview} = require('vite');
