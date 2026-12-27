@@ -2,7 +2,6 @@ import React, { type ReactNode, useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
-import { WhatsAppButton } from '@/shared/ui/WhatsApp/WhatsAppButton';
 import { SEO } from '@/shared/ui/SEO/SEO';
 import { StructuredData } from '@/shared/ui/SEO/StructuredData';
 import '../styles/ited.css';
@@ -37,7 +36,6 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
         {children}
       </main>
       {!isIframe && <Footer />}
-      {location.pathname !== '/' && location.pathname !== '/galeria' && <WhatsAppButton />}
     </div>
   );
 };

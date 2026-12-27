@@ -35,7 +35,7 @@ export const queries = {
   hero: `*[_type == "hero"][0]`,
 
   /** Sobre nós (singleton) */
-  about: `*[_type == "about"][0]`,
+  about: `*[_type == "about"][0]{..., "images": images[]{..., "photoUrl": select(!(asset->originalFilename in ["ited-banner-institucional.png", "ited-isologo-oficial.svg"]) => asset->url)}}`,
 
   /** Todos os ministérios, ordenados */
   ministries: `*[_type == "ministry" && !(lower(title) in ["teste", "teste apenas"])] | order(order asc) {

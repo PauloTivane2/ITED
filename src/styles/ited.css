@@ -5,7 +5,7 @@
   --accent: #80531d;
   --display: var(--font-heading);
   --mono: var(--font-verse);
-  background: #0b132b;
+  background: var(--ink);
   font-family: var(--font-body);
   color: var(--paper);
   overflow-wrap: anywhere;
@@ -63,7 +63,7 @@
   .opening h1 { grid-area: 1 / 1 / 3 / 3; align-self: start; }
   .visit { grid-area: 2 / 2; margin-top: min(12.5vw,180px); position: relative; }
 }
-.programme { background: #101c30; color: var(--paper); padding: clamp(32px,3.4vw,52px) 0; }
+.programme { background: var(--ink); color: var(--paper); padding: clamp(32px,3.4vw,52px) 0; }
 .chapter-head { justify-content: space-between; flex-wrap: wrap; }
 .programme h2 { font: 600 clamp(32px,3vw,48px)/1 var(--display); letter-spacing: -.012em; }
 .programme .inline-link, .programme .notice a { color: var(--gold); }
@@ -91,11 +91,11 @@
 .story p { margin-bottom: 18px; }
 .story details { border-block-start: 1px solid #10213e33; }
 .story summary { padding: 16px 0; cursor: pointer; font-weight: 600; }
-.portrait { width: 100%; }
+
 .scripture { margin-top: 54px; padding: 36px 0 0; border-top: 1px solid #10213e33; text-align: center; }
 .scripture blockquote { font: 400 clamp(21px,2.1vw,32px)/1.38 var(--font-body); letter-spacing: -.022em; max-width: 50ch; margin: 0 auto 18px; text-wrap: balance; }
 .ministries, .album { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px; }
-.ministries img,.album img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+.album img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
 .ministries h3 { margin: 14px 0; font: 600 34px/1.1 var(--display); }
 .album button { text-align: left; }
 .album span { display: flex; gap: 8px; padding: 12px 0; }
@@ -118,8 +118,8 @@
 .paper li small { display: block; margin-top: 5px; color: #515053; font-size: 14px; }
 .paper b { font-variant-numeric: tabular-nums; }
 @media (min-width: 840px) {
-  .ministries article:only-child:has(img) { display: grid; grid-template-columns: 4fr 6fr; column-gap: 8%; grid-template-rows: auto 1fr; }
-  .ministries article:only-child img { grid-row: span 2; }
+
+
 }
 @media (max-width: 1050px) {
   .programme ul { grid-template-columns: 1fr; row-gap: 0; }
@@ -145,7 +145,7 @@
   .mast nav[data-open=false] { display: none; }
   .mast nav a:last-child { border: 0; padding: 13px 0; }
   .split { grid-template-columns: 1fr; gap: 24px; }
-  .portrait { max-height: 360px; object-fit: cover; }
+
 }
 @media (max-width: 960px) {
   .visit { margin-top: 24px; max-width: 46ch; }
@@ -185,21 +185,7 @@
   .ited * { animation: none !important; transition: none !important; }
 }
 
-.whatsapp {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  z-index: 35;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #12533d;
-  border: 1px solid #ffffff66;
-  color: white;
-}
-.whatsapp:hover { background: #176649; }
+
 
 .ited main :is(h1,h2,h3).font-extrabold, .ited main :is(h1,h2,h3).font-black {
   font-family: var(--display);
@@ -230,3 +216,54 @@
 .ited main:has(.ited-title) { background: var(--paper); color: var(--ink); }
 .ited main:has(.ited-title) .chapter { min-height: 55svh; }
 .ited #galeria [role=status] .inline-link { margin-top: 12px; }
+
+.ited .directory { padding-block: clamp(26px,4vw,60px); }
+.directory .ited-title h1 { font-size: clamp(40px, 9vw, 92px); }
+.directory .ited-title { margin-bottom: 22px; padding-bottom: 20px; }
+.directory .rubric { display: inline-flex; align-items: center; min-height: 36px; }
+.directory .ited-title h1 { margin-top: 6px; }
+.ited .directory h2, .ited .ministries h3, .agenda-list h3 {
+  margin: 0 0 10px;
+  font: 600 clamp(26px, 2.5vw, 36px)/1.1 var(--display);
+}
+.directory p { max-width: 64ch; line-height: 1.55; }
+.ited .directory > .wrap > .inline-link { margin-top: 18px; }
+.ited .ministries, .parish-list { display: grid; grid-template-columns: 1fr; gap: 0; }
+.ited .ministries article, .parish-list article { display: flow-root; padding-block: 20px; min-width: 0; }
+.ited .ministries article + article, .parish-list article + article, .sede-map, .agenda-list article {
+  border-top: 1px solid #191c2133;
+}
+.directory-photo {
+  float: right; margin: 0 0 12px 5%; width: clamp(80px,18vw,148px);
+  height: auto; max-height: 180px; object-fit: contain; object-position: top right;
+}
+.ited-photo[hidden] { display: none; }
+.about-photo { width: auto; max-width: min(100%,420px); max-height: min(32svh,260px); object-fit: contain; }
+.ited .album img { height: auto; max-height: min(33svh,280px); object-fit: contain; object-position: left center; }
+.sede-map { margin-top: 16px; }
+.sede-map summary { cursor: pointer; padding: 18px 0; font-weight: 500; }
+.sede-map iframe { width: 100%; height: clamp(180px,30svh,340px); border: 0; }
+.agenda-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 7%; align-items: start; }
+.month-bar { display: flex; justify-content: space-between; align-items: center; }
+.ited .month-bar h2 { font-size: clamp(23px,3vw,32px); margin: 0; }
+.month-bar button { width: 44px; height: 44px; display: grid; place-items: center; }
+.month-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); text-align: center; font-variant-numeric: tabular-nums; }
+.month-days span { font: 400 12px/38px var(--mono); color: var(--accent); }
+.month-days button { height: clamp(44px,5vw,58px); border-top: 1px solid #191c2126; position: relative; }
+.month-days button[aria-current=date] { color: var(--accent); font-weight: 700; box-shadow: inset 0 -2px currentColor; }
+.month-days button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.month-days button[data-event=true]::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; position: absolute; bottom: 5px; left: calc(50% - 2px); }
+.ited .month-days button:focus-visible { outline-offset: -3px; }
+.agenda-list article { padding-block: 16px; }
+.agenda-list time { font: 14px/2 var(--mono); color: var(--accent); }
+.agenda-list h3 { margin-top: 14px; }
+.agenda-list .inline-link { text-align: left; margin-top: 6px; max-width: 100%; }
+.ited footer .whatsapp-inline { margin-bottom: 16px; }
+@media (max-width: 840px) {
+  .agenda-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .agenda-list { border-top: 1px solid #191c2133; padding-top: 22px; }
+  .ited #sobre h2 { margin-bottom: 0; }
+  .about-photo { margin-top: 18px; max-height: 180px; }
+  .ited :is(section,main)[id] { scroll-margin-top: 64px; }
+  .directory-photo { max-height: 110px; width: 80px; }
+}

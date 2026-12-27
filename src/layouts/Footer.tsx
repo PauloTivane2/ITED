@@ -1,3 +1,4 @@
+import { WhatsAppButton } from '@/shared/ui/WhatsApp/WhatsAppButton';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
@@ -48,7 +49,7 @@ export const Footer: React.FC = () => {
   const description = config?.metaDescription || 'Uma comunidade cristã dedicada à fé, comunhão e transformação espiritual. Nossa missão é aproximar pessoas de Deus através do amor e da palavra.';
 
   return (
-    <footer className="relative bg-[#060911] text-white overflow-hidden border-t border-white/[0.08]">
+    <footer className="relative bg-[#191c21] text-white overflow-hidden border-t border-white/[0.08]">
 
       <div className="relative container mx-auto px-5 sm:px-8 lg:px-12 max-w-7xl pt-14 sm:pt-18 lg:pt-22 pb-10 sm:pb-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-16 mb-14 sm:mb-18">
@@ -120,6 +121,7 @@ export const Footer: React.FC = () => {
           {/* Contact */}
           <div>
             <h3 className="font-bold text-xs uppercase tracking-[0.18em] mb-6 text-accent">Contactos</h3>
+            <WhatsAppButton inline />
             <ul className="flex flex-col gap-4 text-xs sm:text-sm text-slate-300">
               {[
                 { icon: <Phone className="w-4 h-4" />, text: phone, href: `tel:${phone.replace(/[^+0-9]/g, '')}` },

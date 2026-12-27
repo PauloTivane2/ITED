@@ -4,6 +4,8 @@ import { sanityClient, queries } from '@/cms/sanity/client';
 export interface ParishItem {
   _id?: string;
   name: string;
+  googleMapsUrl?: string;
+  isHeadquarters?: boolean;
   leader?: string;
   location?: string;
   phone?: string;
@@ -20,10 +22,7 @@ export const useParishes = () => {
     let isMounted = true;
     const fetchParishes = async () => {
       try {
-        const [result] = await Promise.all([
-          sanityClient.fetch(queries.parishes),
-          new Promise(resolve => setTimeout(resolve, 300))
-        ]);
+        const result = await sanityClient.fetch(queries.parishes);
         if (isMounted) {
           setParishes(Array.isArray(result) ? result : []);
         }
