@@ -1,13 +1,6 @@
 {
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ],
-  "buildCommand": "npm run build && npm install --no-save --legacy-peer-deps --ignore-scripts playwright-core@1.51.1 @sparticuz/chromium@133.0.0 && node tests/directions.cjs"
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
