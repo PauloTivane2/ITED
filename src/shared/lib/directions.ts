@@ -1,5 +1,5 @@
 // Keep the embedded pin and all directions links on the same destination.
-export const headquarters = '-19.828316,34.875677';
+export const headquarters = '-19.828231161178618,34.875663366344746';
 
 export function directions(destination = headquarters, mode?: 'walking' | 'driving') {
   // Let Maps resolve the origin on the visitor's device, including for shared links.

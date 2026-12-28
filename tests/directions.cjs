@@ -25,7 +25,7 @@ async function run() {
       for(const link of links){
         const url = new URL(link);
         assert.equal(url.searchParams.get('api'),'1');
-        assert.equal(url.searchParams.get('destination'),'-19.828316,34.875677');
+        assert.equal(url.searchParams.get('destination'),'-19.828231161178618,34.875663366344746');
         assert(!url.searchParams.has('origin'));
       }
       for(const mode of ['walking','driving']) assert(links.some(link=>link.endsWith('travelmode='+mode)));
