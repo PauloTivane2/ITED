@@ -1,19 +1,9 @@
+import { directions, sedeMap } from '@/shared/lib/directions';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, ExternalLink } from 'lucide-react';
 
 export const MapContent: React.FC = () => {
-  const coordinates = {
-    lat: -19.828316,
-    lng: 34.875677,
-  };
-  
-  const mapsUrl = "https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69";
-  
-  // Custom Google Maps Embed URL using Church Name + Coordinates and reduced zoom
-  const churchName = "ITED - Igreja Tenda do Encontro com Deus";
-  const embedUrl = `https://maps.google.com/maps?q=${coordinates.lat},${coordinates.lng}+(${encodeURIComponent(churchName)})&t=k&z=17&ie=UTF8&iwloc=A&output=embed`;
-
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       {/* Map Container */}
@@ -25,7 +15,7 @@ export const MapContent: React.FC = () => {
       >
         <div className="relative h-[250px] sm:h-[300px] md:h-[400px] w-full rounded-3xl overflow-hidden border border-white/[0.08] shadow-dark-card bg-[#0B101D] p-2">
           <iframe
-            src={embedUrl}
+            src={sedeMap}
             width="100%"
             height="100%"
             style={{ border: 0, borderRadius: '1.25rem' }}
@@ -61,12 +51,12 @@ export const MapContent: React.FC = () => {
             </div>
 
             <a 
-              href={mapsUrl}
+              href={directions()}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-gradient-accent text-white text-sm font-semibold py-3.5 rounded-xl shadow-glow hover:shadow-glow-lg transition-all duration-normal active:scale-95 group"
             >
-              <span>Abrir no Google Maps</span>
+              <span>Como chegar no Google Maps</span>
               <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </div>

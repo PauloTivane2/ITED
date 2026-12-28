@@ -1,6 +1,7 @@
+import { directions } from '@/shared/lib/directions';
 import type { HeroData } from '@/shared/hooks';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, Navigation } from 'lucide-react';
 
 export function HeroSection({ heroData }: { heroData?: HeroData | null }) {
   return (
@@ -16,7 +17,7 @@ export function HeroSection({ heroData }: { heroData?: HeroData | null }) {
             <p>{heroData?.subtitle || 'Reunimo-nos no bairro de Matacuane, na Beira. Venha participar num dos nossos cultos.'}</p>
             <div className="actions">
               <Link to="/#horarios">Horários <ArrowDown /></Link>
-              <a href="https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69" target="_blank" rel="noopener noreferrer">Como chegar <ArrowUpRight /></a>
+              <a href={directions()} aria-label="Como chegar à ITED no Google Maps" target="_blank" rel="noopener noreferrer">Como chegar <Navigation aria-hidden /></a>
             </div>
           </div>
         </div>
