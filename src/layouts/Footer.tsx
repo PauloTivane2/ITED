@@ -1,3 +1,4 @@
+import { directions } from '@/shared/lib/directions';
 import { WhatsAppButton } from '@/shared/ui/WhatsApp/WhatsAppButton';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
@@ -126,7 +127,7 @@ export const Footer: React.FC = () => {
               {[
                 { icon: <Phone className="w-4 h-4" />, text: phone, href: `tel:${phone.replace(/[^+0-9]/g, '')}` },
                 { icon: <Mail className="w-4 h-4" />, text: email, href: `mailto:${email}` },
-                { icon: <MapPin className="w-4 h-4" />, text: address, href: 'https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69' },
+                { icon: <MapPin className="w-4 h-4" />, text: address, href: directions() },
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 group hover:text-white transition-colors">
                   <span className="mt-0.5 text-accent group-hover:text-accent-light transition-colors shrink-0">{item.icon}</span>

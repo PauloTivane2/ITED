@@ -267,3 +267,22 @@
   .ited :is(section,main)[id] { scroll-margin-top: 64px; }
   .directory-photo { max-height: 110px; width: 80px; }
 }
+
+.route-options { margin-top: 14px; max-width: 28rem; clear: both; }
+.route-options :is(a,button) {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; font-size: 15px; font-weight: 500;
+}
+.route-options .route-main { color: var(--accent); font-weight: 600; }
+#contato .route-options .route-main { color: var(--gold); }
+.route-modes {
+  display: flex; flex-wrap: wrap; gap: 0 20px;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.route-options :is(a,button):hover { text-decoration: underline; text-underline-offset: 5px; }
+.route-options :is(label,[role=status]) { font-size: 14px; }
+.route-options input { display: block; width: 100%; padding: 10px; background: transparent; color: inherit; }
+@media (max-width: 420px) {
+  .route-modes { gap: 0 12px; }
+  .route-modes :is(a,button) { font-size: 14px; gap: 5px; }
+}

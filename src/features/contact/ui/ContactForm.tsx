@@ -1,8 +1,10 @@
+import { sedeMap } from '@/shared/lib/directions';
+import { RouteOptions } from '@/shared/RouteOptions';
 import React, { useState, useRef, useEffect } from 'react';
 import { Input } from '../../../shared/Input';
 import { Button } from '../../../shared/Button';
 import { SectionContainer } from '../../../shared/SectionContainer';
-import { Send, CheckCircle2, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { Send, CheckCircle2, ChevronDown } from 'lucide-react';
 import { WhatsAppButton } from '@/shared/ui/WhatsApp/WhatsAppButton';
 import { emailApi } from '../../../services/email/email.service';
 
@@ -152,8 +154,8 @@ export const ContactForm: React.FC = () => {
             <WhatsAppButton inline />
             <iframe className="location-map" title="Localização da ITED em Matacuane"
               loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q=-19.828316,34.875677+(ITED)&amp;z=16&amp;output=embed" />
-            <a className="inline-link" href="https://maps.app.goo.gl/Vn6iaZRVSL9f9Hg69" target="_blank" rel="noopener noreferrer">Matacuane, Beira · Abrir mapa <ArrowUpRight size={16} /></a>
+              src={sedeMap} />
+            <RouteOptions />
           </div>
         </div>
 
